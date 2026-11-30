@@ -4,4 +4,6 @@ Cargo.lock
 desktop-canvas/.next/
 desktop-canvas/node_modules/
 vm-runner/.build/
+vm-runner/guest/Image
+vm-runner/guest/initramfs.cpio.gz
 .DS_Store

@@ -10,17 +10,24 @@ import { CopilotModal } from "@/components/desktop/CopilotModal";
 import { FinderApp, RealFileNode } from "@/components/apps/FinderApp";
 import { TradingApp } from "@/components/apps/TradingApp";
 import { NotesApp } from "@/components/apps/NotesApp";
+import { DocumentViewerApp } from "@/components/apps/DocumentViewerApp";
 import { QuantumLab } from "@/components/QuantumLab";
 import { CapabilityRing } from "@/components/CapabilityRing";
 import { ApexTerminal } from "@/components/ApexTerminal";
 import { HardwareMonitor } from "@/components/HardwareMonitor";
 
-import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity } from "lucide-react";
+import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity, FileSpreadsheet } from "lucide-react";
 
 export default function Home() {
   const [activeWindowId, setActiveWindowId] = useState<string | null>("finder");
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [selectedNoteFile, setSelectedNoteFile] = useState<RealFileNode | null>(null);
+  const [selectedDocPath, setSelectedDocPath] = useState<string>("Documents/Quantum_Financial_Ledger_2026.xlsx");
+
+  const isOfficeDoc = (name: string) => {
+    const ext = name.split(".").pop()?.toLowerCase() || "";
+    return ["xlsx", "xls", "csv", "docx", "doc", "pptx", "ppt", "pdf"].includes(ext);
+  };
 
   const initialWindows: AppWindow[] = [
     {
@@ -30,8 +37,12 @@ export default function Home() {
       component: (
         <FinderApp
           onOpenFile={(file) => {
-            setSelectedNoteFile(file);
-            openApp("notes");
+            if (isOfficeDoc(file.name)) {
+              openOfficeDoc(file.relPath);
+            } else {
+              setSelectedNoteFile(file);
+              openApp("notes");
+            }
           }}
         />
       ),
@@ -43,6 +54,20 @@ export default function Home() {
       y: 60,
       width: 820,
       height: 520,
+    },
+    {
+      id: "office",
+      title: "APEX Office — Universal Document Suite",
+      icon: FileSpreadsheet,
+      component: <DocumentViewerApp initialFilePath={selectedDocPath} />,
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 8,
+      x: 150,
+      y: 60,
+      width: 960,
+      height: 590,
     },
     {
       id: "trading",
@@ -153,6 +178,24 @@ export default function Home() {
     setWindows((prev) =>
       prev.map((w) => (w.id === id ? { ...w, zIndex: getTopZIndex(), isMinimized: false } : w))
     );
+  };
+
+  const openOfficeDoc = (relPath: string) => {
+    setSelectedDocPath(relPath);
+    setWindows((prev) =>
+      prev.map((w) =>
+        w.id === "office"
+          ? {
+              ...w,
+              component: <DocumentViewerApp initialFilePath={relPath} />,
+              isOpen: true,
+              isMinimized: false,
+              zIndex: getTopZIndex(),
+            }
+          : w
+      )
+    );
+    setActiveWindowId("office");
   };
 
   const openApp = (id: string) => {

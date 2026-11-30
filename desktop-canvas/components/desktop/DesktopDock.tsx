@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity, Sparkles, LucideIcon } from "lucide-react";
+import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity, Sparkles, LucideIcon, FileSpreadsheet } from "lucide-react";
 
 interface DockItem {
   id: string;
@@ -24,6 +24,7 @@ export const DesktopDock: React.FC<DesktopDockProps> = ({
 }) => {
   const dockItems: DockItem[] = [
     { id: "finder", name: "Files (Finder)", icon: Folder, color: "text-amber-400 hover:text-amber-300", isOpen: false },
+    { id: "office", name: "Universal Office Suite", icon: FileSpreadsheet, color: "text-teal-400 hover:text-teal-300", isOpen: false },
     { id: "trading", name: "APEX Trading Terminal", icon: TrendingUp, color: "text-emerald-400 hover:text-emerald-300", isOpen: false },
     { id: "quantum", name: "Quantum Studio", icon: Atom, color: "text-cyan-400 hover:text-cyan-300", isOpen: false },
     { id: "notes", name: "Neural Notes", icon: FileText, color: "text-teal-400 hover:text-teal-300", isOpen: false },

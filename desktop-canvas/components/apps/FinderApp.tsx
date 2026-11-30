@@ -18,7 +18,10 @@ import {
   FolderPlus,
   ShieldAlert,
   CheckCircle2,
-  FileSignature
+  FileSignature,
+  FileSpreadsheet,
+  Presentation,
+  File
 } from "lucide-react";
 
 export interface RealFileNode {
@@ -378,6 +381,14 @@ export const FinderApp: React.FC<FinderAppProps> = ({ onOpenFile }) => {
                         <Lock className="w-10 h-10 text-indigo-400 mb-2 drop-shadow" />
                       ) : isSig ? (
                         <FileSignature className="w-10 h-10 text-emerald-400 mb-2 drop-shadow" />
+                      ) : item.name.endsWith(".xlsx") || item.name.endsWith(".xls") || item.name.endsWith(".csv") ? (
+                        <FileSpreadsheet className="w-10 h-10 text-emerald-400 mb-2 drop-shadow" />
+                      ) : item.name.endsWith(".docx") || item.name.endsWith(".doc") ? (
+                        <FileText className="w-10 h-10 text-sky-400 mb-2 drop-shadow" />
+                      ) : item.name.endsWith(".pptx") || item.name.endsWith(".ppt") ? (
+                        <Presentation className="w-10 h-10 text-amber-400 mb-2 drop-shadow" />
+                      ) : item.name.endsWith(".pdf") ? (
+                        <File className="w-10 h-10 text-rose-400 mb-2 drop-shadow" />
                       ) : item.name.endsWith(".json") || item.name.endsWith(".qasm") ? (
                         <FileCode className="w-10 h-10 text-cyan-400 mb-2 drop-shadow" />
                       ) : (
@@ -486,9 +497,18 @@ export const FinderApp: React.FC<FinderAppProps> = ({ onOpenFile }) => {
               {selectedFile.type === "file" && onOpenFile && (
                 <button
                   onClick={() => onOpenFile(selectedFile)}
-                  className="w-full py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-black font-semibold text-xs rounded-lg shadow mt-4 hover:brightness-110"
+                  className="w-full py-2 bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-500 text-black font-semibold text-xs rounded-xl shadow-[0_0_15px_rgba(20,184,166,0.3)] mt-4 hover:brightness-110 active:scale-98 transition-all flex items-center justify-center space-x-1.5"
                 >
-                  Open in Neural Notes
+                  <Sparkles className="w-3.5 h-3.5 text-black" />
+                  <span>
+                    {selectedFile.name.endsWith(".xlsx") ||
+                    selectedFile.name.endsWith(".docx") ||
+                    selectedFile.name.endsWith(".pptx") ||
+                    selectedFile.name.endsWith(".pdf") ||
+                    selectedFile.name.endsWith(".csv")
+                      ? "Open in Universal Office Suite"
+                      : "Open in Document Editor"}
+                  </span>
                 </button>
               )}
             </div>

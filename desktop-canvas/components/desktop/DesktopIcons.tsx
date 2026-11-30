@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Folder, TrendingUp, Atom, ShieldCheck, Terminal, HardDrive, Trash2 } from "lucide-react";
+import { Folder, TrendingUp, Atom, ShieldCheck, Terminal, HardDrive, Trash2, FileSpreadsheet } from "lucide-react";
 
 interface DesktopIconsProps {
   onOpenFolder: (folderId: string) => void;
@@ -12,6 +12,7 @@ export const DesktopIcons: React.FC<DesktopIconsProps> = ({ onOpenFolder, onOpen
   const icons = [
     { id: "root", name: "APEX Root", icon: HardDrive, color: "text-teal-400", action: () => onOpenFolder("root") },
     { id: "docs", name: "Documents", icon: Folder, color: "text-amber-400", action: () => onOpenFolder("docs") },
+    { id: "office", name: "Office Suite", icon: FileSpreadsheet, color: "text-emerald-400", action: () => onOpenApp("office") },
     { id: "trading", name: "Trading Portfolio", icon: TrendingUp, color: "text-emerald-400", action: () => onOpenApp("trading") },
     { id: "quantum", name: "Quantum Studio", icon: Atom, color: "text-cyan-400", action: () => onOpenApp("quantum") },
     { id: "vault", name: "Secure Vault", icon: ShieldCheck, color: "text-indigo-400", action: () => onOpenFolder("vault") },

@@ -37,8 +37,13 @@ async function scanDirectory(dir: string, baseId: string = "root"): Promise<File
           relPath,
         });
       } else {
+        const ext = path.extname(entry.name).toLowerCase();
         let content = "";
-        if (stats.size < 100 * 1024) {
+        if ([".xlsx", ".xls", ".docx", ".doc", ".pptx", ".ppt", ".pdf"].includes(ext)) {
+          content = `[Universal Office Document: ${ext.replace(".", "").toUpperCase()}]`;
+        } else if (ext === ".mlkem" || ext === ".sig") {
+          content = "[Post-Quantum Sealed Cryptographic Object]";
+        } else if (stats.size < 100 * 1024) {
           try {
             content = await fs.readFile(fullPath, "utf-8");
           } catch {
