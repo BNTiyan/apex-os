@@ -11,12 +11,29 @@ import { FinderApp, RealFileNode } from "@/components/apps/FinderApp";
 import { TradingApp } from "@/components/apps/TradingApp";
 import { NotesApp } from "@/components/apps/NotesApp";
 import { DocumentViewerApp } from "@/components/apps/DocumentViewerApp";
+import { AppStoreApp } from "@/components/apps/AppStoreApp";
+import { MailApp } from "@/components/apps/MailApp";
+import { TeamsApp } from "@/components/apps/TeamsApp";
+import { BrowserApp } from "@/components/apps/BrowserApp";
 import { QuantumLab } from "@/components/QuantumLab";
 import { CapabilityRing } from "@/components/CapabilityRing";
 import { ApexTerminal } from "@/components/ApexTerminal";
 import { HardwareMonitor } from "@/components/HardwareMonitor";
 
-import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity, FileSpreadsheet } from "lucide-react";
+import {
+  Folder,
+  TrendingUp,
+  Atom,
+  FileText,
+  ShieldCheck,
+  Terminal,
+  Activity,
+  FileSpreadsheet,
+  ShoppingBag,
+  Mail,
+  MessageSquare,
+  Globe
+} from "lucide-react";
 
 export default function Home() {
   const [activeWindowId, setActiveWindowId] = useState<string | null>("finder");
@@ -164,6 +181,62 @@ export default function Home() {
       y: 100,
       width: 820,
       height: 520,
+    },
+    {
+      id: "store",
+      title: "APEX App Hub & Store",
+      icon: ShoppingBag,
+      component: <AppStoreApp onLaunchApp={(appId) => openApp(appId)} />,
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 8,
+      x: 180,
+      y: 70,
+      width: 920,
+      height: 580,
+    },
+    {
+      id: "mail",
+      title: "Microsoft Outlook 365 — APEX Mail",
+      icon: Mail,
+      component: <MailApp />,
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 8,
+      x: 200,
+      y: 75,
+      width: 940,
+      height: 580,
+    },
+    {
+      id: "teams",
+      title: "Microsoft Teams & Workspace Hub",
+      icon: MessageSquare,
+      component: <TeamsApp />,
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 8,
+      x: 220,
+      y: 80,
+      width: 900,
+      height: 560,
+    },
+    {
+      id: "browser",
+      title: "Aero AI Web Browser (WebKit Engine)",
+      icon: Globe,
+      component: <BrowserApp />,
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 8,
+      x: 160,
+      y: 65,
+      width: 960,
+      height: 600,
     },
   ];
 

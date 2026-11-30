@@ -1,7 +1,22 @@
 "use client";
 
 import React from "react";
-import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity, Sparkles, LucideIcon, FileSpreadsheet } from "lucide-react";
+import {
+  Folder,
+  TrendingUp,
+  Atom,
+  FileText,
+  ShieldCheck,
+  Terminal,
+  Activity,
+  Sparkles,
+  LucideIcon,
+  FileSpreadsheet,
+  ShoppingBag,
+  Mail,
+  MessageSquare,
+  Globe
+} from "lucide-react";
 
 interface DockItem {
   id: string;
@@ -24,11 +39,13 @@ export const DesktopDock: React.FC<DesktopDockProps> = ({
 }) => {
   const dockItems: DockItem[] = [
     { id: "finder", name: "Files (Finder)", icon: Folder, color: "text-amber-400 hover:text-amber-300", isOpen: false },
-    { id: "office", name: "Universal Office Suite", icon: FileSpreadsheet, color: "text-teal-400 hover:text-teal-300", isOpen: false },
+    { id: "office", name: "Universal Office Suite", icon: FileSpreadsheet, color: "text-emerald-400 hover:text-emerald-300", isOpen: false },
+    { id: "mail", name: "Outlook 365 Mail", icon: Mail, color: "text-sky-400 hover:text-sky-300", isOpen: false },
+    { id: "teams", name: "Microsoft Teams Hub", icon: MessageSquare, color: "text-indigo-400 hover:text-indigo-300", isOpen: false },
+    { id: "browser", name: "Aero Web Browser", icon: Globe, color: "text-teal-400 hover:text-teal-300", isOpen: false },
+    { id: "store", name: "APEX App Hub & Store", icon: ShoppingBag, color: "text-purple-400 hover:text-purple-300", isOpen: false },
     { id: "trading", name: "APEX Trading Terminal", icon: TrendingUp, color: "text-emerald-400 hover:text-emerald-300", isOpen: false },
     { id: "quantum", name: "Quantum Studio", icon: Atom, color: "text-cyan-400 hover:text-cyan-300", isOpen: false },
-    { id: "notes", name: "Neural Notes", icon: FileText, color: "text-teal-400 hover:text-teal-300", isOpen: false },
-    { id: "security", name: "PQC Security Vault", icon: ShieldCheck, color: "text-indigo-400 hover:text-indigo-300", isOpen: false },
     { id: "terminal", name: "Terminal (apexsh)", icon: Terminal, color: "text-slate-300 hover:text-white", isOpen: false },
     { id: "telemetry", name: "Hardware & Memory", icon: Activity, color: "text-rose-400 hover:text-rose-300", isOpen: false },
   ];
