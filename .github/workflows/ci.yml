@@ -1,0 +1,43 @@
+name: APEX-OS Continuous Integration
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-kernel:
+    name: Microkernel & Quantum Engine Verification
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Run Cargo Tests (apex-microcore, apex-quantum, apex-security)
+        run: cargo test --workspace --verbose
+
+  build-desktop:
+    name: Desktop Canvas & Office Suite Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Desktop Dependencies
+        working-directory: desktop-canvas
+        run: npm ci || npm install
+
+      - name: Build Next.js Production Bundle
+        working-directory: desktop-canvas
+        run: npm run build
