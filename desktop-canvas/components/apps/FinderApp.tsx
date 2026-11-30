@@ -83,9 +83,16 @@ export const FinderApp: React.FC<FinderAppProps> = ({ onOpenFile }) => {
             setHistoryIndex(0);
           }
         } else if (!currentFolder) {
-          setCurrentFolder(json.data);
-          setPathHistory([json.data]);
-          setHistoryIndex(0);
+          const docsFolder = json.data.children?.find((c: RealFileNode) => c.name === "Documents");
+          if (docsFolder) {
+            setCurrentFolder(docsFolder);
+            setPathHistory([json.data, docsFolder]);
+            setHistoryIndex(1);
+          } else {
+            setCurrentFolder(json.data);
+            setPathHistory([json.data]);
+            setHistoryIndex(0);
+          }
         }
       }
     } catch (e) {
