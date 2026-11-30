@@ -1,21 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FileText, Sparkles, Save, Check, Copy } from "lucide-react";
-import { FileNode } from "@/lib/filesystem-data";
+import { RealFileNode } from "@/components/apps/FinderApp";
 
 interface NotesAppProps {
-  initialFile?: FileNode | null;
+  initialFile?: RealFileNode | null;
 }
 
 export const NotesApp: React.FC<NotesAppProps> = ({ initialFile }) => {
   const [title, setTitle] = useState(initialFile?.name || "Untitled_Document.md");
+  const [relPath, setRelPath] = useState(initialFile?.relPath || "Documents/Untitled_Document.md");
   const [content, setContent] = useState(
     initialFile?.content ||
-      "# APEX-OS AI & Quantum Research Notes\n\n- Zero-ambient authority capability tokens protect against prompt injection.\n- 32-qubit statevector simulator supports full universal quantum gate sets.\n- Post-Quantum ML-KEM-1024 encryption seals local file partitions."
+      "# APEX-OS AI & Quantum Research Notes\n\n- Zero-ambient authority capability tokens protect against prompt injection.\n- 32-qubit statevector simulator supports full universal quantum gate sets.\n- Post-Quantum ML-KEM-1024 encryption seals local file partitions on host disk."
   );
   const [aiGenerating, setAiGenerating] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (initialFile) {
+      setTitle(initialFile.name);
+      setRelPath(initialFile.relPath || `Documents/${initialFile.name}`);
+      setContent(initialFile.content || "");
+    }
+  }, [initialFile]);
 
   const handleAiExpand = () => {
     setAiGenerating(true);
@@ -23,16 +32,28 @@ export const NotesApp: React.FC<NotesAppProps> = ({ initialFile }) => {
       setContent(
         (prev) =>
           prev +
-          "\n\n## Neural Memory Architecture\n" +
-          "Unified memory on Apple M5 Pro allocates 14 GB of high-bandwidth SRAM for resident quantized neural models, achieving zero-latency intent inference."
+          "\n\n## Unified Memory Tensor Pipeline\n" +
+          "On Apple Silicon M5 Pro with 48 GB unified memory, tensor page tables are mapped with zero copies between the host kernel and the APEX-OS MicroVM appliance."
       );
       setAiGenerating(false);
-    }, 600);
+    }, 500);
   };
 
-  const handleSave = () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+  const handleSave = async () => {
+    try {
+      const res = await fetch("/api/fs/write", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ relPath, content }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+      }
+    } catch (e) {
+      console.error("Save error:", e);
+    }
   };
 
   return (
@@ -47,6 +68,9 @@ export const NotesApp: React.FC<NotesAppProps> = ({ initialFile }) => {
             onChange={(e) => setTitle(e.target.value)}
             className="bg-transparent font-medium text-xs text-white focus:outline-none border-b border-transparent focus:border-teal-500/50 px-1"
           />
+          <span className="text-[10px] font-mono text-slate-500 hidden sm:inline">
+            ({relPath})
+          </span>
         </div>
 
         <div className="flex items-center space-x-2">
@@ -64,7 +88,7 @@ export const NotesApp: React.FC<NotesAppProps> = ({ initialFile }) => {
             className="flex items-center space-x-1 px-3 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-white text-xs transition-all"
           >
             {saved ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Save className="w-3.5 h-3.5" />}
-            <span>{saved ? "Saved" : "Save"}</span>
+            <span>{saved ? "Saved to Real Disk" : "Save"}</span>
           </button>
         </div>
       </div>

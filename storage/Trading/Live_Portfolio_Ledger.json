@@ -1,0 +1,11 @@
+{
+  "portfolio_name": "Apex Institutional Growth",
+  "as_of": "2026-11-30",
+  "total_value": 441751.00,
+  "unrealized_pnl": 56051.00,
+  "holdings": [
+    { "symbol": "NVDA", "shares": 500, "basis": 138.20, "price": 150.49, "pnl": 6145.00 },
+    { "symbol": "PLTR", "shares": 1000, "basis": 142.10, "price": 172.17, "pnl": 30070.00 },
+    { "symbol": "GOOGL", "shares": 350, "basis": 240.00, "price": 274.96, "pnl": 12236.00 }
+  ]
+}

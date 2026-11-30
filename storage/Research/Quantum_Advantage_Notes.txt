@@ -1,0 +1,4 @@
+Research Notes:
+- Statevector simulation of n=32 qubits requires 2^32 * 16 bytes = 64 GB RAM.
+- On Apple M5 Pro with 48 GB Unified RAM, n=28 to 30 qubits execute with sub-millisecond tensor latency.
+- Post-quantum lattice encryption prevents retroactive harvest-now-decrypt-later attacks.

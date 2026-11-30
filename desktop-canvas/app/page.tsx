@@ -7,21 +7,20 @@ import { DesktopIcons } from "@/components/desktop/DesktopIcons";
 import { WindowManager, AppWindow } from "@/components/window/WindowManager";
 import { CopilotModal } from "@/components/desktop/CopilotModal";
 
-import { FinderApp } from "@/components/apps/FinderApp";
+import { FinderApp, RealFileNode } from "@/components/apps/FinderApp";
 import { TradingApp } from "@/components/apps/TradingApp";
 import { NotesApp } from "@/components/apps/NotesApp";
 import { QuantumLab } from "@/components/QuantumLab";
 import { CapabilityRing } from "@/components/CapabilityRing";
 import { ApexTerminal } from "@/components/ApexTerminal";
 import { HardwareMonitor } from "@/components/HardwareMonitor";
-import { FileNode, initialFileSystem } from "@/lib/filesystem-data";
 
 import { Folder, TrendingUp, Atom, FileText, ShieldCheck, Terminal, Activity } from "lucide-react";
 
 export default function Home() {
   const [activeWindowId, setActiveWindowId] = useState<string | null>("finder");
   const [copilotOpen, setCopilotOpen] = useState(false);
-  const [selectedNoteFile, setSelectedNoteFile] = useState<FileNode | null>(null);
+  const [selectedNoteFile, setSelectedNoteFile] = useState<RealFileNode | null>(null);
 
   const initialWindows: AppWindow[] = [
     {

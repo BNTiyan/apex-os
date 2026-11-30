@@ -48,13 +48,17 @@ class APEXVirtualMachineManager: NSObject, VZVirtualMachineDelegate {
         print("  ✔ VirtIO Network: High-Throughput NAT Bridge")
 
         // 5. Shared Directory File System (Zero-Copy Host / Guest Volume)
-        let currentDir = FileManager.default.currentDirectoryPath
-        let sharedDirectory = VZSharedDirectory(url: URL(fileURLWithPath: currentDir), readOnly: false)
+        let storageURL = FileManager.default.fileExists(atPath: "storage")
+            ? URL(fileURLWithPath: "storage").standardizedFileURL
+            : (FileManager.default.fileExists(atPath: "../storage")
+                ? URL(fileURLWithPath: "../storage").standardizedFileURL
+                : URL(fileURLWithPath: FileManager.default.currentDirectoryPath))
+        let sharedDirectory = VZSharedDirectory(url: storageURL, readOnly: false)
         let singleDirectoryShare = VZSingleDirectoryShare(directory: sharedDirectory)
         let fsConfig = VZVirtioFileSystemDeviceConfiguration(tag: "apex_root")
         fsConfig.share = singleDirectoryShare
         config.directorySharingDevices = [fsConfig]
-        print("  ✔ VirtIO File System: Shared '\(currentDir)' as 'apex_root'")
+        print("  ✔ VirtIO File System: Shared '\(storageURL.path)' as 'apex_root'")
 
         // 6. VirtIO Sockets (vsock IPC)
         let socketConfig = VZVirtioSocketDeviceConfiguration()
